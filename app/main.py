@@ -1,6 +1,6 @@
 import sys
 # from commands import COMMANDS
-from app import commands
+from . import commands
 
 def main():
     # TODO: Uncomment the code below to pass the first stage

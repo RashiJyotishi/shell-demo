@@ -22,7 +22,7 @@ def run_ext(cmd,arg):
     path = shutil.which(cmd)
 
     if path is not None:
-        subprocess.run([path]+arg)
+        subprocess.run([cmd]+arg, executable=path)
     else:
         print(f"{cmd}: not found")
 

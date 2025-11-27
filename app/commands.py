@@ -1,17 +1,40 @@
-from ast import arg
-from shlex import join
-import string
-import sys, os, shutil, subprocess
+# from ast import arg
+# from shlex import join
+# import string
+import sys, os, shutil, subprocess, shlex
 
 
-def echo(arg):
-    target = arg.strip("'").split("'")
-    # print(target)
-    final_arg =""
-    for i in range(len(target)):
-        if target[i] !=" " and target[i] !="":
-            final_arg+=target[i].strip("'")
-    print(final_arg)
+def echo(arg: str):
+    target = shlex.split(arg)
+    ans= ""
+    for it in target:
+        ans+= it + " "
+    print(ans.strip())
+    # print(" ".join(target))
+    # chk = 1 # 1 means outside quotes, 0 means inside quotes
+    # ans_chars = []
+
+    # for char in arg:
+    #     ck =1
+    #     if char != " " and char != "'":
+    #         ans_chars.append(char)
+    #         ck=1
+    #     elif char == " " and chk == 1 and ck == 1:
+    #         ans_chars.append(char)
+    #         ck =1-ck
+    #     elif char == " " and chk == 0:
+    #         ans_chars.append(char)
+    #         # ck =1-ck
+    #     elif char == "'":
+    #         chk = 1 - chk
+
+    # ans = "".join(ans_chars)
+    # print(ans)
+    # final_arg =""
+    # for i in range(len(target)):
+    #     if target[i] !=" " and target[i] !="":
+    #         final_arg+=target[i].strip("'")
+    # print(final_arg)
 
 def cat(arg):
     target = arg.strip("'").split("'")

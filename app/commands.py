@@ -43,7 +43,8 @@ def change_dir(input_str):
             os.chdir(new_path)
         elif os.path.isdir(arg[i]):
             path_list.append(arg[i])
-            os.chdir(arg[i])
+            new_path ="/".join(path_list)
+            os.chdir(new_path)
         else:
             print(f"cd: {input_str}: No such file or directory")
 

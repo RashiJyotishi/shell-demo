@@ -6,14 +6,12 @@ import sys, os, shutil, subprocess
 
 def echo(arg):
     target = arg.strip("'").split("'")
-    print(target)
+    # print(target)
     final_arg =""
     for i in range(len(target)):
         if target[i] !=" " and target[i] !="":
             final_arg+=target[i].strip("'")
     print(final_arg)
-    # final = join(final_arg)
-    # print(final.strip("'"))
 
 def cat(arg):
     target = arg.strip("'").split("'")

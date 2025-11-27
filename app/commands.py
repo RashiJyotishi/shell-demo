@@ -31,15 +31,16 @@ def pwd():
     print(working_dir)
 
 def change_dir(input_str):
-    arg = input_str.strip().split("/")
+    arg = input_str.strip().strip("/").split("/")
     path = os.getcwd()
     path_list = path.split("/")
+    # print(arg)
     for i in range(len(arg)):
         if arg[i]=="." :
             pass
         elif arg[i] =="..":
-            new_path ="/".join(path_list[:-1])
             path_list.pop()
+            new_path ="/".join(path_list)
             os.chdir(new_path)
         elif os.path.isdir(arg[i]):
             path_list.append(arg[i])

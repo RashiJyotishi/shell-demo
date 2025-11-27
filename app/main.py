@@ -14,13 +14,15 @@ def main():
         if cmd == "exit":
             commands.exit_shell()
         elif cmd == "echo":
-            commands.echo(*input_str)
+            commands.echo(" ".join(input_str))
         elif cmd =="type":
             commands.type_command(input_str)
         elif cmd =="pwd":
             commands.pwd()
         elif cmd =="cd":
             commands.change_dir(input_str[0])
+        elif cmd =="cat":
+            commands.cat(" ".join(input_str))
         else:
             commands.run_ext(cmd, input_str)
             # print(f"{command}: command not found")

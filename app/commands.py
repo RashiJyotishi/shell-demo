@@ -1,10 +1,30 @@
 from ast import arg
+from shlex import join
+import string
 import sys, os, shutil, subprocess
 
 
-def echo(*arg):
-    print(" ".join(arg))
+def echo(arg):
+    target = arg.strip("'").split("'")
+    print(target)
+    final_arg =""
+    for i in range(len(target)):
+        if target[i] !=" " and target[i] !="":
+            final_arg+=target[i].strip("'")
+    print(final_arg)
+    # final = join(final_arg)
+    # print(final.strip("'"))
 
+def cat(arg):
+    target = arg.strip("'").split("'")
+    # print(target)
+    final_arg =""
+    for i in range(len(target)):
+        if target[i] !=" " and target[i] !="":
+            with open(target[i].strip("'"),'r') as f:
+                final_arg+=f.read()
+                final_arg+=" "
+    print(final_arg)
 
 def exit_shell():
     exit()
@@ -35,11 +55,12 @@ def change_dir(input_str):
     if target == "":
         home= os.environ.get("home")
         os.chdir(home)
-        return
+        return os.chdir(home)
 
     if input_str.startswith("/") :
         if os.path.isdir(target):
             os.chdir(target)
+            return os.chdir(target)
         else:
             print(f"cd: {input_str}: No such file or directory")
         return
@@ -47,6 +68,7 @@ def change_dir(input_str):
         target = os.path.expanduser(input_str)
         if os.path.isdir(target):
             os.chdir(target)
+            return os.chdir(target)
         else:
             print(f"cd: {input_str}: No such file or directory")
         return
@@ -75,4 +97,5 @@ COMMANDS = {
     "type": type_command,
     "pwd": pwd,
     "cd": change_dir,
+    "cat": cat,
 }

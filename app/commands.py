@@ -31,7 +31,20 @@ def pwd():
     print(working_dir)
 
 def change_dir(input_str):
-    arg = input_str.strip().strip("/").split("/")
+    target = input_str.strip()
+    if target == "":
+        home= os.environ.get("home")
+        os.chdir(home)
+        return
+
+    if input_str.startswith("/"):
+        if os.path.isdir(target):
+            os.chdir(target)
+        else:
+            print(f"cd: {input_str}: No such file or directory")
+        return
+
+    arg = input_str.strip().split("/")
     path = os.getcwd()
     path_list = path.split("/")
     # print(arg)

@@ -1,3 +1,4 @@
+from ast import arg
 import sys, os, shutil, subprocess
 
 
@@ -41,6 +42,7 @@ def change_dir(input_str):
             path_list.pop()
             os.chdir(new_path)
         elif os.path.isdir(arg[i]):
+            path_list.append(arg[i])
             os.chdir(arg[i])
         else:
             print(f"cd: {input_str}: No such file or directory")

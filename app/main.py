@@ -8,7 +8,12 @@ def main():
         command = input()
         if command == "exit":
             break
-        print(f"{command}: command not found")
+        arg = command.split(" ")[0]
+        if arg == "echo":
+            input_str = command.split(" ")[1:]
+            print(" ".join(input_str))
+        else:
+            print(f"{command}: command not found")
         pass
 
 

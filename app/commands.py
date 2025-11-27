@@ -12,7 +12,7 @@ def type_command(arg):
         if arg[i] in COMMANDS:
             print(arg[i] + " is a shell builtin")
         else:
-            print(f"{arg[i]}: command not found")
+            print(f"{arg[i]}: not found")
 
 
 COMMANDS = {

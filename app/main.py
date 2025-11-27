@@ -1,5 +1,5 @@
 import sys
-from commands import COMMANDS
+# from commands import COMMANDS
 import commands
 
 def main():

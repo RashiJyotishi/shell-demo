@@ -1,5 +1,6 @@
 import sys
 import shutil
+import subprocess
 
 def echo(*arg):
     print(" ".join(arg))
@@ -17,6 +18,13 @@ def type_command(arg):
         else:
             print(f"{arg[i]}: not found")
 
+def run_ext(cmd,arg):
+    path = shutil.which(cmd)
+
+    if path is not None:
+        subprocess.run([path]+arg)
+    else:
+        print(f"{cmd}: not found")
 
 COMMANDS = {
     "echo": echo,

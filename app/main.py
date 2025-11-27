@@ -1,3 +1,4 @@
+import cmd
 import sys
 # from commands import COMMANDS
 from . import commands
@@ -8,6 +9,7 @@ def main():
         sys.stdout.write("$ ")
         command = input()
         arg = command.strip().split(" ")
+        cmd = arg[0]
         input_str = arg[1:]
         if arg[0] == "exit":
             commands.exit_shell()
@@ -16,7 +18,8 @@ def main():
         elif arg[0] =="type":
             commands.type_command(input_str)
         else:
-            print(f"{command}: command not found")
+            commands.run_ext(cmd, input_str)
+            # print(f"{command}: command not found")
         pass
 
 

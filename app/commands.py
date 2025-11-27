@@ -119,5 +119,4 @@ COMMANDS = {
     "type": type_command,
     "pwd": pwd,
     "cd": change_dir,
-    "cat": cat,
 }

@@ -36,15 +36,16 @@ def echo(arg: str):
     #         final_arg+=target[i].strip("'")
     # print(final_arg)
 
-def cat(arg):
-    target = arg.strip("'").split("'")
+def cat(arg: str):
+    target = shlex.split(arg)
     # print(target)
     final_arg =""
     for i in range(len(target)):
-        if target[i] !=" " and target[i] !="":
+        # if target[i] !=" " and target[i] !="":
             with open(target[i].strip("'"),'r') as f:
                 final_arg+=f.read()
                 final_arg+=" "
+            final_arg=final_arg.strip()
     print(final_arg)
 
 def exit_shell():

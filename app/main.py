@@ -19,6 +19,8 @@ def main():
             commands.type_command(input_str)
         elif cmd =="pwd":
             commands.pwd()
+        elif cmd =="cd":
+            commands.change_dir(input_str[0])
         else:
             commands.run_ext(cmd, input_str)
             # print(f"{command}: command not found")

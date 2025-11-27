@@ -29,9 +29,16 @@ def pwd():
     working_dir = os.getcwd()
     print(working_dir)
 
+def change_dir(arg):
+    try:
+        os.chdir(arg)
+    except FileNotFoundError:
+        print(f"cd: {arg}: No such file or directory")
+
 COMMANDS = {
     "echo": echo,
     "exit": exit_shell,
     "type": type_command,
     "pwd": pwd,
+    "cd": change_dir,
 }

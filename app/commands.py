@@ -37,7 +37,14 @@ def change_dir(input_str):
         os.chdir(home)
         return
 
-    if input_str.startswith("/"):
+    if input_str.startswith("/") :
+        if os.path.isdir(target):
+            os.chdir(target)
+        else:
+            print(f"cd: {input_str}: No such file or directory")
+        return
+    elif input_str.startswith("~"):
+        target = os.path.expanduser(input_str)
         if os.path.isdir(target):
             os.chdir(target)
         else:
@@ -47,9 +54,9 @@ def change_dir(input_str):
     arg = input_str.strip().split("/")
     path = os.getcwd()
     path_list = path.split("/")
-    # print(arg)
+
     for i in range(len(arg)):
-        if arg[i]=="." :
+        if arg[i]=="." or arg[i]=="" :
             pass
         elif arg[i] =="..":
             path_list.pop()

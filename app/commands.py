@@ -1,6 +1,5 @@
-import sys
-import shutil
-import subprocess
+import sys, os, shutil, subprocess
+
 
 def echo(*arg):
     print(" ".join(arg))
@@ -26,8 +25,13 @@ def run_ext(cmd,arg):
     else:
         print(f"{cmd}: not found")
 
+def pwd():
+    working_dir = os.getcwd()
+    print(working_dir)
+
 COMMANDS = {
     "echo": echo,
     "exit": exit_shell,
     "type": type_command,
+    "pwd": pwd,
 }

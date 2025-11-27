@@ -11,12 +11,14 @@ def main():
         arg = command.strip().split(" ")
         cmd = arg[0]
         input_str = arg[1:]
-        if arg[0] == "exit":
+        if cmd == "exit":
             commands.exit_shell()
-        elif arg[0] == "echo":
+        elif cmd == "echo":
             commands.echo(*input_str)
-        elif arg[0] =="type":
+        elif cmd =="type":
             commands.type_command(input_str)
+        elif cmd =="pwd":
+            commands.pwd()
         else:
             commands.run_ext(cmd, input_str)
             # print(f"{command}: command not found")

@@ -29,12 +29,6 @@ def pwd():
     working_dir = os.getcwd()
     print(working_dir)
 
-# def change_dir(arg):
-#     try:
-#         os.chdir(arg)
-#     except FileNotFoundError:
-#         print(f"cd: {arg}: No such file or directory")
-
 def change_dir(input_str):
     arg = input_str.strip().split("/")
     path = os.getcwd()
@@ -44,6 +38,7 @@ def change_dir(input_str):
             pass
         elif arg[i] =="..":
             new_path ="/".join(path_list[:-1])
+            path_list.pop()
             os.chdir(new_path)
         elif os.path.isdir(arg[i]):
             os.chdir(arg[i])

@@ -54,6 +54,8 @@ def cat(arg):
     for t in target:
         if t.startswith('"') and t.endswith('"'):
             t = t.strip('"')
+        elif t.startswith("'") and t.endswith("'"):
+            t = t.strip("'")
         # t = t.replace("'","")
         # print(t)
         # if target[i] !=" " and target[i] !="":

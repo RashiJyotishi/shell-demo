@@ -1,7 +1,22 @@
 # from ast import arg
 # from shlex import join
 # import string
-import sys, os, shutil, subprocess, shlex
+import sys, os, shutil, subprocess, readline
+
+def complete(text, state):
+    buffer = readline.get_line_buffer()
+    begin = readline.get_begidx()
+    # begidx is the index of starting of first letter of argument after command
+
+    if begin != 0:
+        return None
+
+    matches = [s for s in COMMANDS if s.startswith(text)]
+    if state<len(matches):
+        return matches[state]
+    else:
+        return None
+
 
 
 def echo(arg):
@@ -11,22 +26,22 @@ def echo(arg):
     print(ans)
 
 
-def redirect_output(cmd, arg, filename):
-    path = find_exe(cmd)
+def redirect_output(cmd_name, arg, filename):
+    path = find_exe(cmd_name)
     # print("redirect")
     if path is None:
-        print(f"{cmd}: not found")
+        print(f"{cmd_name}: not found")
         return
 
     with open(filename,'w') as f:
         subprocess.run([path, *arg], stdout=f)
         #stdout=f ---> redirecting output to file
 
-def redirect_err(cmd, arg, filename):
-    path = find_exe(cmd)
+def redirect_err(cmd_name, arg, filename):
+    path = find_exe(cmd_name)
     # print("redirect err")
     if path is None:
-        print(f"{cmd}: not found")
+        print(f"{cmd_name}: not found")
         return
     # ans =""
     with open(filename,'w') as f:
@@ -35,21 +50,21 @@ def redirect_err(cmd, arg, filename):
         #Capture it in a variable so I can read it
         #stderr=f ---> redirecting error to file
 
-def append_output(cmd, arg, filename):
-    path = find_exe(cmd)
+def append_output(cmd_name, arg, filename):
+    path = find_exe(cmd_name)
     # print("append_output")
     if path is None:
-        print(f"{cmd}: not found")
+        print(f"{cmd_name}: not found")
         return
 
     with open(filename,'a') as f:
         subprocess.run([path, *arg], stdout=f)
 
-def append_err(cmd, arg, filename):
-    path = find_exe(cmd)
+def append_err(cmd_name, arg, filename):
+    path = find_exe(cmd_name)
     # print("append_err")
     if path is None:
-        print(f"{cmd}: not found")
+        print(f"{cmd_name}: not found")
         return
 
     with open(filename,'a') as f:
@@ -101,14 +116,15 @@ def quoted_executable(exe, arg: list[str]):
     else:
         print(f"{exe}: not found")
 
-def run_ext(cmd,arg):
-    path = shutil.which(cmd)
-    if cmd == "" or cmd is None:
+def run_ext(cmd_name,arg):
+    path = shutil.which(cmd_name)
+    if cmd_name == "" or cmd_name is None:
         return
     elif path is not None:
-        subprocess.run([cmd]+arg, executable=path) #difference between[path]+arg and [cmd]+arg and using path separately as executable
+        subprocess.run([cmd_name]+arg, executable=path)
+        #difference between[path]+arg and [cmd]+arg and using path separately as executable
     else:
-        print(f"{cmd}: not found")
+        print(f"{cmd_name}: not found")
 
 def pwd():
     working_dir = os.getcwd()

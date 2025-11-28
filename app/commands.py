@@ -13,7 +13,7 @@ def complete(text, state):
 
     matches = [s for s in COMMANDS if s.startswith(text)]
     if state<len(matches):
-        return matches[state]
+        return matches[state] +" "
     else:
         return None
 

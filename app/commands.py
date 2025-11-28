@@ -42,9 +42,9 @@ def cat(arg: str):
     # print(target)
     final_arg =""
     for t in target:
-        if t.startswith('"') and t.startswith('"'):
+        if t.startswith('"') and t.endswith('"'):
             t = t[1:-1]
-        t.replace("'","")
+        t = t.replace("'","")
         # if target[i] !=" " and target[i] !="":
             # clean_path = target[i].strip('"').replace("'","")
         with open(t,'r') as f:

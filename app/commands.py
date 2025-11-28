@@ -92,8 +92,8 @@ def quoted_executable(exe, arg: list[str]):
 
     if path is not None:
         # ans = ""
-        for argument in arg:
-            subprocess.run(path+argument, executable=path)
+        # for argument in arg:
+        subprocess.run([path, *arg])
         #     with open(path+argument, 'r') as f:
         #         ans+= f.read()
         # ans.rstrip('\n')

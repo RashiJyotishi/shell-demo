@@ -39,17 +39,31 @@ def echo(arg: str):
 
 def cat(arg: str):
     target = shlex.split(arg)
-    # print(target)
+    print(target)
     final_arg =""
     for t in target:
         if t.startswith('"') and t.endswith('"'):
             t = t[1:-1]
         t = t.replace("'","")
+        print(t)
         # if target[i] !=" " and target[i] !="":
             # clean_path = target[i].strip('"').replace("'","")
         with open(t,'r') as f:
             final_arg+=f.read()
+            print(final_arg)
     print(final_arg)
+
+# def parse_input(arg: str):
+#     length = len(arg)
+#     in_double = False
+#     in_single = False
+#     current = ""
+#     result = []
+
+#     for i in range(length):
+#         if arg[i] =='"':
+#             in_double = not in_double
+#             else
 
 def exit_shell():
     exit()

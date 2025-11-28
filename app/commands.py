@@ -4,13 +4,13 @@
 import sys, os, shutil, subprocess, shlex
 
 
-def echo(arg: str):
-    target = shlex.split(arg)
-    # print(target)
+def echo(arg):
+    # target = shlex.split(arg)
+    # print(arg)
     ans= ""
-    for it in target:
-        ans+= it + " "
-    print(ans.strip())
+    for it in arg:
+        ans+= it
+    print(ans)
 
 
 def redirect_output(cmd, arg, filename):

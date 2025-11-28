@@ -41,11 +41,14 @@ def cat(arg: str):
     target = shlex.split(arg)
     # print(target)
     final_arg =""
-    for i in range(len(target)):
+    for t in target:
+        if t.startswith('"') and t.startswith("'"):
+            t = t[1:-1]
+        t.replace("'","")
         # if target[i] !=" " and target[i] !="":
-            clean_path = target[i].strip('"').replace("'","")
-            with open(clean_path,'r') as f:
-                final_arg+=f.read()
+            # clean_path = target[i].strip('"').replace("'","")
+        with open(t,'r') as f:
+            final_arg+=f.read()
     print(final_arg)
 
 def exit_shell():

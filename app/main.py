@@ -8,7 +8,7 @@ def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
-        arg = command.strip().split(" ")
+        arg = shlex.split(command)
         # print(arg)
         cmd = arg[0]
         input_str = arg[1:]

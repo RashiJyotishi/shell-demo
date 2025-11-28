@@ -11,31 +11,7 @@ def echo(arg: str):
     for it in target:
         ans+= it + " "
     print(ans.strip())
-    # print(" ".join(target))
-    # chk = 1 # 1 means outside quotes, 0 means inside quotes
-    # ans_chars = []
 
-    # for char in arg:
-    #     ck =1
-    #     if char != " " and char != "'":
-    #         ans_chars.append(char)
-    #         ck=1
-    #     elif char == " " and chk == 1 and ck == 1:
-    #         ans_chars.append(char)
-    #         ck =1-ck
-    #     elif char == " " and chk == 0:
-    #         ans_chars.append(char)
-    #         # ck =1-ck
-    #     elif char == "'":
-    #         chk = 1 - chk
-
-    # ans = "".join(ans_chars)
-    # print(ans)
-    # final_arg =""
-    # for i in range(len(target)):
-    #     if target[i] !=" " and target[i] !="":
-    #         final_arg+=target[i].strip("'")
-    # print(final_arg)
 
 def redirect_output(cmd, arg, filename):
     path = find_exe(cmd)
@@ -79,20 +55,7 @@ def cat(arg):
             final_arg+=f.read()
             # print(final_arg)
         final_arg = final_arg.rstrip('\n')
-        final_arg = final_arg.strip("'")
     print(final_arg.strip('"'))
-
-# def parse_input(arg: str):
-#     length = len(arg)
-#     in_double = False
-#     in_single = False
-#     current = ""
-#     result = []
-
-#     for i in range(length):
-#         if arg[i] =='"':
-#             in_double = not in_double
-#             else
 
 def exit_shell():
     exit()

@@ -26,7 +26,6 @@ def main():
         else:
             commands.run_ext(cmd, input_str)
             # print(f"{command}: command not found")
-        pass
 
 
 if __name__ == "__main__":

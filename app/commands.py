@@ -8,10 +8,16 @@ def complete(text, state):
     begin = readline.get_begidx()
     # begidx is the index of starting of first letter of argument after command
 
-    if begin != 0:
+    if begin != 0: # Only autocomplete first token → builtin command
         return None
 
     matches = [s for s in COMMANDS if s.startswith(text)]
+
+    # if not matches and state == 0:
+    #     sys.stdout.write("\a")   # <--- RING THE BELL
+    #     sys.stdout.flush()
+    #     return None
+
     if state<len(matches):
         return matches[state] +" "
     else:

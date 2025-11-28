@@ -91,8 +91,12 @@ def quoted_executable(exe, arg: list[str]):
     path = find_exe(exe)
 
     if path is not None:
+        # ans = ""
         for argument in arg:
             subprocess.run(path+argument, executable=path)
+        #     with open(path+argument, 'r') as f:
+        #         ans+= f.read()
+        # ans.rstrip('\n')
         #difference between[path]+arg and [cmd]+arg and using path separately as executable
         # print(ans)
     else:

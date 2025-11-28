@@ -78,10 +78,31 @@ def type_command(arg):
         else:
             print(f"{arg[i]}: not found")
 
-def run_ext(cmd,arg):
-    path = shutil.which(cmd)
+def find_exe(exe):
+    for dict in os.environ["PATH"].split(":"):
+        path = os.path.join(dict, exe)
+        if os.path.isfile(path) and os.access(path, os.X_OK):
+            #to check if path is valid or not and then check whether we have the proper permission to access and execute it
+            return path
+
+    return None
+
+def quoted_executable(exe, arg: list[str]):
+    path = find_exe(exe)
 
     if path is not None:
+        for argument in arg:
+            subprocess.run(path+argument, executable=path)
+        #difference between[path]+arg and [cmd]+arg and using path separately as executable
+        # print(ans)
+    else:
+        print(f"{exe}: not found")
+
+def run_ext(cmd,arg):
+    path = shutil.which(cmd)
+    if cmd == "" or cmd is None:
+        return
+    elif path is not None:
         subprocess.run([cmd]+arg, executable=path) #difference between[path]+arg and [cmd]+arg and using path separately as executable
     else:
         print(f"{cmd}: not found")

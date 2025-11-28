@@ -1,5 +1,5 @@
 import cmd
-import sys
+import sys, shlex
 # from commands import COMMANDS
 from . import commands
 
@@ -23,6 +23,11 @@ def main():
             commands.change_dir(input_str[0])
         elif cmd =="cat":
             commands.cat(" ".join(input_str))
+        elif command.startswith('"')or command.startswith("'"):
+            arg2=shlex.split(command)
+            cmd=arg2[0]
+            argg=arg2[1:]
+            commands.quoted_executable(cmd,argg)
         else:
             commands.run_ext(cmd, input_str)
             # print(f"{command}: command not found")

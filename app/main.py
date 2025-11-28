@@ -14,7 +14,7 @@ def main():
         input_str = arg[1:]
         if cmd == "exit":
             commands.exit_shell()
-        elif arg[-2] == '>' or arg[-2]=='1>':
+        elif len(arg)>3 and (arg[-2] == '>' or arg[-2]=='1>'):
             commands.redirect_output(cmd,arg[1:-2],arg[-1])
         elif cmd == "echo":
             commands.echo(" ".join(input_str))

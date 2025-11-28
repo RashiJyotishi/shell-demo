@@ -45,6 +45,16 @@ def append_output(cmd, arg, filename):
     with open(filename,'a') as f:
         subprocess.run([path, *arg], stdout=f)
 
+def append_err(cmd, arg, filename):
+    path = find_exe(cmd)
+    # print("append_err")
+    if path is None:
+        print(f"{cmd}: not found")
+        return
+
+    with open(filename,'a') as f:
+        subprocess.run([path, *arg], stderr=f)
+
 
 def cat(arg):
     final_arg =""

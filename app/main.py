@@ -20,6 +20,8 @@ def main():
             commands.append_output(cmd,arg[1:-2],arg[-1])
         elif len(arg)>3 and (arg[-2] == '2>' ):
             commands.redirect_err(cmd,arg[1:-2],arg[-1])
+        elif len(arg)>3 and (arg[-2] == '2>>' ):
+            commands.append_err(cmd,arg[1:-2],arg[-1])
         elif cmd == "echo":
             commands.echo(input_str)
         elif cmd =="type":

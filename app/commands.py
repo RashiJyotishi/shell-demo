@@ -44,7 +44,7 @@ def cat(arg: str):
     for t in target:
         if t.startswith('"') and t.endswith('"'):
             t = t[1:-1]
-        t = t.replace("'","")
+        # t = t.replace("'","")
         print(t)
         # if target[i] !=" " and target[i] !="":
             # clean_path = target[i].strip('"').replace("'","")

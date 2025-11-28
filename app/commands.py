@@ -39,18 +39,19 @@ def echo(arg: str):
 
 def cat(arg: str):
     target = shlex.split(arg)
-    print(target)
+    # print(target)
     final_arg =""
     for t in target:
         if t.startswith('"') and t.endswith('"'):
             t = t[1:-1]
         # t = t.replace("'","")
-        print(t)
+        # print(t)
         # if target[i] !=" " and target[i] !="":
             # clean_path = target[i].strip('"').replace("'","")
         with open(t,'r') as f:
             final_arg+=f.read()
-            print(final_arg)
+            # print(final_arg)
+        final_arg = final_arg.rstrip('\n')
     print(final_arg)
 
 # def parse_input(arg: str):

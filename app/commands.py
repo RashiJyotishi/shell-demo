@@ -37,13 +37,23 @@ def echo(arg: str):
     #         final_arg+=target[i].strip("'")
     # print(final_arg)
 
-def cat(arg: str):
+def redirect_output(cmd, arg, filename):
+    path = find_exe(cmd)
+    # print("redirect")
+    if path is None:
+        print(f"{cmd}: not found")
+        return
+
+    with open(filename,'w') as f:
+        subprocess.run([path, *arg], stdout=f)
+
+def cat(arg):
     target = shlex.split(arg)
     # print(target)
     final_arg =""
     for t in target:
         if t.startswith('"') and t.endswith('"'):
-            t = t[1:-1]
+            t = t.strip('"')
         # t = t.replace("'","")
         # print(t)
         # if target[i] !=" " and target[i] !="":
@@ -93,7 +103,7 @@ def quoted_executable(exe, arg: list[str]):
     if path is not None:
         # ans = ""
         # for argument in arg:
-        subprocess.run([path, *arg])
+        subprocess.run([path, *arg]) #running that path for all the attached arguments
         #     with open(path+argument, 'r') as f:
         #         ans+= f.read()
         # ans.rstrip('\n')
@@ -128,7 +138,7 @@ def change_dir(input_str):
             return os.chdir(target)
         else:
             print(f"cd: {input_str}: No such file or directory")
-        return
+            return "stderr"
     elif input_str.startswith("~"):
         target = os.path.expanduser(input_str)
         if os.path.isdir(target):
@@ -136,7 +146,7 @@ def change_dir(input_str):
             return os.chdir(target)
         else:
             print(f"cd: {input_str}: No such file or directory")
-        return
+            return "stderr"
 
     arg = input_str.strip().split("/")
     path = os.getcwd()

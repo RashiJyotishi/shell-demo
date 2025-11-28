@@ -9,10 +9,13 @@ def main():
         sys.stdout.write("$ ")
         command = input()
         arg = command.strip().split(" ")
+        # print(arg)
         cmd = arg[0]
         input_str = arg[1:]
         if cmd == "exit":
             commands.exit_shell()
+        elif arg[-2] == '>' or arg[-2]=='1>':
+            commands.redirect_output(cmd,arg[1:-2],arg[-1])
         elif cmd == "echo":
             commands.echo(" ".join(input_str))
         elif cmd =="type":

@@ -6,7 +6,7 @@ import sys, os, shutil, subprocess, shlex
 
 def echo(arg: str):
     target = shlex.split(arg)
-    print(target)
+    # print(target)
     ans= ""
     for it in target:
         ans+= it + " "

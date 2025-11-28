@@ -9,7 +9,7 @@ def echo(arg):
     # print(arg)
     ans= ""
     for it in arg:
-        ans+= it
+        ans+= it+" "
     print(ans)
 
 
@@ -39,14 +39,15 @@ def redirect_err(cmd, arg, filename):
 
 
 def cat(arg):
-    target = shlex.split(arg)
-    # print(target)
+    # target = shlex.split(arg)
+    # print("its")
+    # print(arg)
     final_arg =""
-    for t in target:
-        if t.startswith('"') and t.endswith('"'):
-            t = t.strip('"')
-        elif t.startswith("'") and t.endswith("'"):
-            t = t.strip("'")
+    for t in arg:
+        # if t.startswith('"') and t.endswith('"'):
+        #     t = t.strip('"')
+        # elif t.startswith("'") and t.endswith("'"):
+        #     t = t.strip("'")
         # t = t.replace("'","")
         # print(t)
         # if target[i] !=" " and target[i] !="":
@@ -55,7 +56,7 @@ def cat(arg):
             final_arg+=f.read()
             # print(final_arg)
         final_arg = final_arg.rstrip('\n')
-    print(final_arg.strip('"'))
+    print(final_arg)
 
 def exit_shell():
     exit()

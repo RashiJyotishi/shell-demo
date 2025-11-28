@@ -19,7 +19,7 @@ def main():
         elif len(arg)>3 and (arg[-2] == '2>' ):
             commands.redirect_err(cmd,arg[1:-2],arg[-1])
         elif cmd == "echo":
-            commands.echo(" ".join(input_str))
+            commands.echo(input_str)
         elif cmd =="type":
             commands.type_command(input_str)
         elif cmd =="pwd":
@@ -27,7 +27,7 @@ def main():
         elif cmd =="cd":
             commands.change_dir(input_str[0])
         elif cmd =="cat":
-            commands.cat(" ".join(input_str))
+            commands.cat(input_str)
         elif command.startswith('"')or command.startswith("'"):
             arg2=shlex.split(command)
             cmd=arg2[0]

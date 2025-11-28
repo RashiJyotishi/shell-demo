@@ -42,7 +42,7 @@ def cat(arg: str):
     # print(target)
     final_arg =""
     for t in target:
-        if t.startswith('"') and t.startswith("'"):
+        if t.startswith('"') and t.startswith('"'):
             t = t[1:-1]
         t.replace("'","")
         # if target[i] !=" " and target[i] !="":

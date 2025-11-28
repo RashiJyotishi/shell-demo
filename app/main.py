@@ -16,6 +16,8 @@ def main():
             commands.exit_shell()
         elif len(arg)>3 and (arg[-2] == '>' or arg[-2]=='1>'):
             commands.redirect_output(cmd,arg[1:-2],arg[-1])
+        elif len(arg)>3 and (arg[-2] == '2>' ):
+            commands.redirect_err(cmd,arg[1:-2],arg[-1])
         elif cmd == "echo":
             commands.echo(" ".join(input_str))
         elif cmd =="type":

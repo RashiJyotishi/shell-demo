@@ -46,6 +46,21 @@ def redirect_output(cmd, arg, filename):
 
     with open(filename,'w') as f:
         subprocess.run([path, *arg], stdout=f)
+        #stdout=f ---> redirecting output to file
+
+def redirect_err(cmd, arg, filename):
+    path = find_exe(cmd)
+    # print("redirect err")
+    if path is None:
+        print(f"{cmd}: not found")
+        return
+    # ans =""
+    with open(filename,'w') as f:
+        subprocess.run([path, *arg], stderr=f)
+        #stdout=subprocess.PIPE --- Do NOT print the command’s output to the screen.
+        #Capture it in a variable so I can read it
+        #stderr=f ---> redirecting error to file
+
 
 def cat(arg):
     target = shlex.split(arg)

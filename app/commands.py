@@ -64,7 +64,8 @@ def cat(arg):
             final_arg+=f.read()
             # print(final_arg)
         final_arg = final_arg.rstrip('\n')
-    print(final_arg)
+        final_arg = final_arg.strip("'")
+    print(final_arg.strip('"'))
 
 # def parse_input(arg: str):
 #     length = len(arg)

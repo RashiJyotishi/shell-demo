@@ -39,14 +39,13 @@ def echo(arg: str):
 
 def cat(arg: str):
     target = shlex.split(arg)
-    print(target)
+    # print(target)
     final_arg =""
     for i in range(len(target)):
         # if target[i] !=" " and target[i] !="":
-            with open(target[i].strip("'"),'r') as f:
+            clean_path = target[i].strip('"').replace("'","")
+            with open(clean_path,'r') as f:
                 final_arg+=f.read()
-                final_arg+=" "
-            final_arg=final_arg.strip()
     print(final_arg)
 
 def exit_shell():

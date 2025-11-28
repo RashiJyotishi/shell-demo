@@ -5,8 +5,6 @@ import sys, os, shutil, subprocess, shlex
 
 
 def echo(arg):
-    # target = shlex.split(arg)
-    # print(arg)
     ans= ""
     for it in arg:
         ans+= it+" "
@@ -37,21 +35,20 @@ def redirect_err(cmd, arg, filename):
         #Capture it in a variable so I can read it
         #stderr=f ---> redirecting error to file
 
+def append_output(cmd, arg, filename):
+    path = find_exe(cmd)
+    # print("append_output")
+    if path is None:
+        print(f"{cmd}: not found")
+        return
+
+    with open(filename,'a') as f:
+        subprocess.run([path, *arg], stdout=f)
+
 
 def cat(arg):
-    # target = shlex.split(arg)
-    # print("its")
-    # print(arg)
     final_arg =""
     for t in arg:
-        # if t.startswith('"') and t.endswith('"'):
-        #     t = t.strip('"')
-        # elif t.startswith("'") and t.endswith("'"):
-        #     t = t.strip("'")
-        # t = t.replace("'","")
-        # print(t)
-        # if target[i] !=" " and target[i] !="":
-            # clean_path = target[i].strip('"').replace("'","")
         with open(t,'r') as f:
             final_arg+=f.read()
             # print(final_arg)

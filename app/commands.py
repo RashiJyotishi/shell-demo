@@ -6,6 +6,7 @@ import sys, os, shutil, subprocess, shlex
 
 def echo(arg: str):
     target = shlex.split(arg)
+    print(target)
     ans= ""
     for it in target:
         ans+= it + " "
@@ -38,7 +39,7 @@ def echo(arg: str):
 
 def cat(arg: str):
     target = shlex.split(arg)
-    # print(target)
+    print(target)
     final_arg =""
     for i in range(len(target)):
         # if target[i] !=" " and target[i] !="":

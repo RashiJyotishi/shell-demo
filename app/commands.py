@@ -1,11 +1,7 @@
-# from ast import arg
-# from shlex import join
-# import string
-# from ast import If
 import sys, os, shutil, subprocess, readline
 
-
-
+_last_prefix = None
+_last_matches = None
 
 def echo(arg):
     ans= ""
@@ -187,6 +183,8 @@ command_names = all_command_names()
 
 def complete(text, state):
     # state = 0
+    global _last_prefix, _last_matches # use the global one to track last tab state
+
     buffer = readline.get_line_buffer()
     begin = readline.get_begidx()
     # names =COMMANDS.keys()
@@ -194,15 +192,51 @@ def complete(text, state):
     # print(begin)
     # begidx is the index of starting of first letter of argument after command
     # print(command_names)
+
     if begin != 0:  # Only autocomplete first token → builtin command
+        return None
+    if state != 0:  # We only want to react once per TAB press: state == 0
         return None
 
     matches = [s for s in command_names if s.startswith(text)]
 
-    if state < len(matches):
-        # print(matches[state])
-        ans = matches[0] + " "
-        return ans
-    else:
+    if len(matches)==0:
+        # print("NO MATCH BRANCH", file=sys.stderr)  # debug
+        sys.stdout.write('\a')
+        sys.stdout.flush()
+        _last_prefix = None
+        _last_matches = None
         return None
+
+    elif len(matches) == 1:
+        # print("ONE MATCH BRANCH", file=sys.stderr)  # debug
+        ans = matches[0] + " "
+        _last_prefix = None
+        _last_matches = None
+        return ans
+
+    # if len(matches) > 1:
+        # beep it
+    if _last_prefix != text or _last_matches!=matches: #on first tab do this
+        # print("FIRST TAB MULTI MATCH BRANCH", file=sys.stderr)
+        # print("BELL REPR:", repr('\a'), file=sys.stderr)
+        sys.stdout.write('\a')
+        sys.stdout.flush()
+        _last_prefix = text
+        _last_matches = matches
+        return None
+
+    # on second tab do this
+    # print("SECOND TAB MULTI MATCH BRANCH", file=sys.stderr)
+    sys.stdout.write("\n")
+    sys.stdout.write("  ".join(matches))
+    sys.stdout.write("\n")
+
+    sys.stdout.write("$ "+buffer)
+    sys.stdout.flush()
+
+    # now reset it
+    _last_matches = None
+    _last_prefix = None
+    return
     # return None

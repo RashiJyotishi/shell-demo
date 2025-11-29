@@ -4,6 +4,7 @@ from . import commands
 
 readline.set_completer(commands.complete)
 readline.parse_and_bind("tab: complete")
+readline.parse_and_bind("set bell-style audible")
 
 def main():
     # TODO: Uncomment the code below to pass the first stage

@@ -215,8 +215,15 @@ def complete(text, state):
         _last_matches = None
         return ans
 
+#below one is important so dont delete it
     # if len(matches) > 1:
         # beep it
+
+    if len(matches)>1:
+        _last_prefix = text
+        _last_matches = matches
+        return matches[0]+" "
+
     if _last_prefix != text or _last_matches!=matches: #on first tab do this
         # print("FIRST TAB MULTI MATCH BRANCH", file=sys.stderr)
         # print("BELL REPR:", repr('\a'), file=sys.stderr)
@@ -239,4 +246,3 @@ def complete(text, state):
     _last_matches = None
     _last_prefix = None
     return
-    # return None

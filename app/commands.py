@@ -181,6 +181,20 @@ def all_command_names():
 
 command_names = all_command_names()
 
+def longest_common_prefix(strs):
+    if not str:
+        return ""
+
+    prefix = strs[0]
+    for s in strs:
+        i=0
+        while i<len(prefix) and i<len(s) and prefix[i]==s[i]:
+            i+=1
+        prefix = prefix[:i]
+        if not prefix:
+            break
+    return prefix
+
 def complete(text, state):
     # state = 0
     global _last_prefix, _last_matches # use the global one to track last tab state
@@ -220,9 +234,28 @@ def complete(text, state):
         # beep it
 
     if len(matches)>1:
+        if(text==matches[0]):
+            matches[0]=matches[0]+" "
+            return matches[0]
+        lcp = longest_common_prefix(matches)
+        # print("LCP:", lcp, file=sys.stderr)
+        # if len(lcp) > len(text):
+        if len(lcp) > len(text) and len(lcp)==len(matches[0]):
+            return lcp
+        else:
+            sys.stdout.write('\a')
+            sys.stdout.flush()
         _last_prefix = text
         _last_matches = matches
-        return matches[0]
+        sys.stdout.write("\n")
+        sys.stdout.write("  ".join(matches))
+        sys.stdout.write("\n")
+
+        sys.stdout.write("$ "+buffer)
+        sys.stdout.flush()
+        return None
+        # print(matches)
+        # return matches[0]+" "
 
     if _last_prefix != text or _last_matches!=matches: #on first tab do this
         # print("FIRST TAB MULTI MATCH BRANCH", file=sys.stderr)

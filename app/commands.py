@@ -1,27 +1,9 @@
 # from ast import arg
 # from shlex import join
 # import string
+# from ast import If
 import sys, os, shutil, subprocess, readline
 
-def complete(text, state):
-    buffer = readline.get_line_buffer()
-    begin = readline.get_begidx()
-    # begidx is the index of starting of first letter of argument after command
-
-    if begin != 0: # Only autocomplete first token → builtin command
-        return None
-
-    matches = [s for s in COMMANDS if s.startswith(text)]
-
-    # if not matches and state == 0:
-    #     sys.stdout.write("\a")   # <--- RING THE BELL
-    #     sys.stdout.flush()
-    #     return None
-
-    if state<len(matches):
-        return matches[state] +" "
-    else:
-        return None
 
 
 
@@ -76,6 +58,24 @@ def append_err(cmd_name, arg, filename):
     with open(filename,'a') as f:
         subprocess.run([path, *arg], stderr=f)
 
+# def all_command_names():
+#     names = set(COMMANDS.keys())
+
+#     paths = os.environ.get("PATH", "")
+#     for directory in paths.split(os.pathsep):
+#         try:
+#             for filename in os.listdir(directory):
+#                 full = os.path.join(directory, filename)
+#                 if os.path.isfile(full) and os.access(full, os.X_OK):
+#                     names.add(filename)
+#         except FileNotFoundError:
+#             continue
+
+#     return sorted(names)
+
+
+# # cache at import time (optional but recommended)
+# ALL_COMMAND_NAMES = all_command_names()
 
 def cat(arg):
     final_arg =""
@@ -83,7 +83,7 @@ def cat(arg):
         with open(t,'r') as f:
             final_arg+=f.read()
             # print(final_arg)
-        final_arg = final_arg.rstrip('\n')
+        # final_arg = final_arg.rstrip('\n')
     print(final_arg)
 
 def exit_shell():
@@ -184,3 +184,44 @@ COMMANDS = {
     "pwd": pwd,
     "cd": change_dir,
 }
+
+def all_command_names():
+    names = set(COMMANDS.keys())
+
+    paths = os.environ.get("PATH","")
+    #Give me the PATH environment variable.
+    #If PATH is missing, return an empty string instead of throwing an error.
+    for directory in paths.split(os.pathsep):
+        try:
+            for filename in os.listdir(directory):
+                full = os.path.join(directory,filename)
+                if os.path.isfile(full) and os.access(full, os.X_OK):
+                    names.add(filename)
+        except FileNotFoundError:
+            continue
+
+    return sorted(names)
+
+command_names = all_command_names()
+
+def complete(text, state):
+    # state = 0
+    buffer = readline.get_line_buffer()
+    begin = readline.get_begidx()
+    # names =COMMANDS.keys()
+    # print(buffer)
+    # print(begin)
+    # begidx is the index of starting of first letter of argument after command
+    # print(command_names)
+    if begin != 0:  # Only autocomplete first token → builtin command
+        return None
+
+    matches = [s for s in command_names if s.startswith(text)]
+
+    if state < len(matches):
+        # print(matches[state])
+        ans = matches[0] + " "
+        return ans
+    else:
+        return None
+    # return None

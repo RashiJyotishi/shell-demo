@@ -58,33 +58,14 @@ def append_err(cmd_name, arg, filename):
     with open(filename,'a') as f:
         subprocess.run([path, *arg], stderr=f)
 
-# def all_command_names():
-#     names = set(COMMANDS.keys())
-
-#     paths = os.environ.get("PATH", "")
-#     for directory in paths.split(os.pathsep):
-#         try:
-#             for filename in os.listdir(directory):
-#                 full = os.path.join(directory, filename)
-#                 if os.path.isfile(full) and os.access(full, os.X_OK):
-#                     names.add(filename)
-#         except FileNotFoundError:
-#             continue
-
-#     return sorted(names)
-
-
-# # cache at import time (optional but recommended)
-# ALL_COMMAND_NAMES = all_command_names()
-
 def cat(arg):
     final_arg =""
     for t in arg:
         with open(t,'r') as f:
-            final_arg+=f.read()
-            # print(final_arg)
+            # final_arg+=(f.read()).rstrip('\n') # f.read() returns that including the newline \n.
+            sys.stdout.write(f.read())
         # final_arg = final_arg.rstrip('\n')
-    print(final_arg)
+    # print(final_arg)
 
 def exit_shell():
     exit()

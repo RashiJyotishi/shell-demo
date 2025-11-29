@@ -222,7 +222,7 @@ def complete(text, state):
     if len(matches)>1:
         _last_prefix = text
         _last_matches = matches
-        return matches[0]+" "
+        return matches[0]
 
     if _last_prefix != text or _last_matches!=matches: #on first tab do this
         # print("FIRST TAB MULTI MATCH BRANCH", file=sys.stderr)

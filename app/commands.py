@@ -73,7 +73,7 @@ def exit_shell():
     exit()
 
 def run_builtin(cmd):
-    """cmd is list like ['echo', 'hello', 'world'] -> returns bytes."""
+    #cmd is list like ['echo', 'hello', 'world'] -> returns bytes.
     buffer = io.StringIO()
     old_stdout = sys.stdout
     sys.stdout = buffer
@@ -91,7 +91,7 @@ def run_external(cmd, prev_out=None):
         print(f"{cmd[0]}: command not found")
         return b""
 
-    proc = subprocess.run(
+    proc = subprocess.run(   # Run the external command and for buffered and sequential pipeline
         [path, *cmd[1:]],
         input=prev_out,
         stdout=subprocess.PIPE, # including this line means --> capturing the output instead of printing it in terminal
@@ -135,36 +135,72 @@ def split_pipeline(args):
 def pipeline(args):
     # print(args)
     arguments = split_pipeline(args)
-    i=1
-    prev_out = None
-    if arguments[0][0] in COMMANDS:
-        prev_out = run_builtin(arguments[0])
-    elif shutil.which(arguments[0][0]) is not None:
-        prev_out = run_external(arguments[0])
-    else:
-        print(f"{arguments[0][0]}: not found")
-        return
 
-    while i < len(arguments):
-        previous = arguments[i-1]
-        current = arguments[i]
-        # prev_builtin = previous in COMMANDS
-        curr_builtin = current[0] in COMMANDS
-        # prev_path = shutil.which(previous[0])
-        curr_path = shutil.which(current[0])
-        if curr_builtin:
-            prev_out = run_builtin(current)
-        elif not curr_builtin and curr_path:
-            prev_out = run_external(current, prev_out)
+    if all( cmd[0] not in COMMANDS for cmd in arguments):  # If all commands are external so run a chain of Popen
+        processes = []    # chain of processes
+        prev_proc = None
+
+        # enumerate() gives both the index and the value of each element simultaneously
+
+        for i, cmd in enumerate(arguments):
+            path = shutil.which(cmd[0])
+
+            if path is None:
+                print(f"{cmd[0]}: command not found")
+                return
+            if i == 0:
+                p = subprocess.Popen([path, *cmd[1:]], stdout=subprocess.PIPE)
+                prev_proc = p
+            else:
+                p = subprocess.Popen([path, *cmd[1:]],
+                                     stdin =prev_proc.stdout,
+                                     stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE)
+                # coz we have used the stdout of previous process .. we will close it
+                prev_proc.stdout.close()
+
+        processes.append(p)
+        prev_proc = p
+
+        # processes[-1].communicat() gives firstly the stdout and then the stderr so
+        out, err = processes[-1].communicate()
+        sys.stdout.buffer.write(out)
+
+        for p in processes[:-1]: #wait for earlier procs in case they are not complete
+            p.wait()
+
+
+    else: # for buffered and sequential pipeline where run_builtin + run_external
+        i=1
+        prev_out = None
+        if arguments[0][0] in COMMANDS:
+            prev_out = run_builtin(arguments[0])
+        elif shutil.which(arguments[0][0]) is not None:
+            prev_out = run_external(arguments[0])
         else:
-            prev_out = None
-        i+=1
+            print(f"{arguments[0][0]}: not found")
+            return
 
-    if prev_out is not None:
-        sys.stdout.buffer.write(prev_out) # write raw bytes, like a real shell
-        return
-    else:
-        print("any one of the commands in pipeline not found")
+        while i < len(arguments):
+            previous = arguments[i-1]
+            current = arguments[i]
+            # prev_builtin = previous in COMMANDS
+            curr_builtin = current[0] in COMMANDS
+            # prev_path = shutil.which(previous[0])
+            curr_path = shutil.which(current[0])
+            if curr_builtin:
+                prev_out = run_builtin(current)
+            elif not curr_builtin and curr_path:
+                prev_out = run_external(current, prev_out)
+            else:
+                prev_out = None
+            i+=1
+
+        if prev_out is not None:
+            sys.stdout.buffer.write(prev_out) # write raw bytes, like a real shell
+            return
+        else:
+            print("any one of the commands in pipeline not found")
 
     # arg1 = args[0:pipe_index]
     # arg2 = args[pipe_index+1:]

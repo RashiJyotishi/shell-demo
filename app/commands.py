@@ -1,3 +1,4 @@
+import io
 import sys, os, shutil, subprocess, readline
 
 _last_prefix = None
@@ -75,29 +76,85 @@ def pipeline(args):
     pipe_index = args.index('|')
     arg1 = args[0:pipe_index]
     arg2 = args[pipe_index+1:]
-    path1 =find_exe(arg1[0])
-    path2 =find_exe(arg2[0])
-    if path1 is None:
-        print(f"{arg1[0]}: not found")
-        return
-    if path2 is None:
-        print(f"{arg2[0]}: not found")
-        return
-    # Create a pipe
-    r, w = os.pipe()
-    # print("p3")
-    # First process writes into w
-    p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
-    # print("p1")
-    # Second process reads from r
-    p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
-    # print("p2")
+    path1 = shutil.which(arg1[0])
+    path2 = shutil.which(arg2[0])
 
-    os.close(r) # Close unused ends of the pipe in the parent process
-    os.close(w)
+    left_cmd_builtin = arg1[0] in COMMANDS
+    right_cmd_builtin = arg2[0] in COMMANDS
 
-    p1.wait() #wait for process to complete
-    p2.wait()
+    # external | builtin
+    if right_cmd_builtin: # if right one is builtin then ignore the left one and just run right one
+        if path1 is None:
+            print(f"{arg2[0]}: not found")
+            return
+        try:
+            devnull = open(os.devnull, "w") #/dev/null on unix systems --> Anything you write to this file is immediately discarded.
+            old_stdout = sys.stdout
+            sys.stdout = devnull #redirecting stdout to devnull
+        finally:
+            sys.stdout = old_stdout
+            devnull.close()
+        subprocess.run(arg1, stdout=subprocess.DEVNULL, stderr = subprocess.DEVNULL, executable=path1)
+        COMMANDS[arg2[0]](arg2[1:])
+        return
+
+    # builtin | external
+    if left_cmd_builtin and not right_cmd_builtin:
+        buffer = io.StringIO() # now buffer is like a small container(object) that can hold text.
+        old_stdout = sys.stdout # saving the current sys.stdout so that we can restore it later
+        sys.stdout = buffer # redirecting sys.stdout to buffer
+        try:
+            COMMANDS[arg1[0]](arg1[1:]) # running the left command which is builtin
+        finally:
+            sys.stdout = old_stdout # restoring the original sys.stdout
+            # print("buffer = ", repr(buffer.getvalue()))
+
+        output = buffer.getvalue()
+
+        proc = subprocess.Popen([path2, *arg2[1:]], stdin=subprocess.PIPE)
+        proc.communicate(input=output.encode()) # communicate() sends data to stdin and reads data
+        return
+
+    # external | external
+    if not left_cmd_builtin and not right_cmd_builtin:
+        if path1 is None:
+            print(f"{arg1[0]}: not found")
+            return
+        if path2 is None:
+            print(f"{arg2[0]}: not found")
+            return
+        # Create a pipe
+        r, w = os.pipe()
+        # print("p3")
+        # First process writes into w
+        p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
+        # print("p1")
+        # Second process reads from r
+        p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
+        # print("p2")
+
+        os.close(r) # Close unused ends of the pipe in the parent process
+        os.close(w)
+
+        p1.wait() #wait for process to complete
+        p2.wait()
+
+    # if arg1[0] in COMMANDS:
+    #     try:
+    #         devnull = open(os.devnull, w) #/dev/null on unix systems --> Anything you write to this file is immediately discarded.
+    #         old_stdout = sys.stdout
+    #         sys.stdout = devnull #redirecting stdout to devnull
+    #     finally:
+    #         sys.stdout = old_stdout
+    #         devnull.close()
+    #     if arg2[0] in COMMANDS:
+    #         pass
+
+    # # builtin | builtin
+    # if arg1[0] in COMMANDS and arg2[0] in COMMANDS:
+    #     COMMANDS[arg1[0]](arg1[0], arg1[1:])
+    #     COMMANDS[arg2[0]](arg2[0], arg2[1:])
+    #     return
 
 def type_command(arg):
     for i in range(len(arg)):
@@ -108,7 +165,7 @@ def type_command(arg):
         else:
             print(f"{arg[i]}: not found")
 
-def find_exe(exe):
+def find_exe(exe):  # This does exactly the same as shutil.which()
     for dict in os.environ["PATH"].split(":"):
         path = os.path.join(dict, exe)
         if os.path.isfile(path) and os.access(path, os.X_OK):

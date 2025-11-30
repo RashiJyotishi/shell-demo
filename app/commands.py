@@ -8,6 +8,7 @@ def echo(arg):
     ans= ""
     for it in arg:
         ans+= it+" "
+    ans=ans.rstrip(' ')
     print(ans)
 
 
@@ -109,7 +110,7 @@ def pipeline(args):
             sys.stdout = old_stdout # restoring the original sys.stdout
             # print("buffer = ", repr(buffer.getvalue()))
 
-        output = buffer.getvalue().rstrip("\n").encode()
+        output = buffer.getvalue().encode()
 
         proc = subprocess.Popen([path2, *arg2[1:]], stdin=subprocess.PIPE)
         proc.communicate(input=output) # communicate() sends data to stdin and reads data

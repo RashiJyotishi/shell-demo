@@ -72,73 +72,166 @@ def cat(arg):
 def exit_shell():
     exit()
 
+def run_builtin(cmd):
+    """cmd is list like ['echo', 'hello', 'world'] -> returns bytes."""
+    buffer = io.StringIO()
+    old_stdout = sys.stdout
+    sys.stdout = buffer
+    try:
+        COMMANDS[cmd[0]](cmd[1:])   # run builtin with args
+    finally:
+        sys.stdout = old_stdout
+
+    return buffer.getvalue().encode()
+
+def run_external(cmd, prev_out=None):
+    #cmd is list like ['wc'], 'input_bytes' may be None or bytes.
+    path = shutil.which(cmd[0])
+    if path is None:
+        print(f"{cmd[0]}: command not found")
+        return b""
+
+    proc = subprocess.run(
+        [path, *cmd[1:]],
+        input=prev_out,
+        stdout=subprocess.PIPE, # including this line means --> capturing the output instead of printing it in terminal
+        stderr=subprocess.PIPE #including this line means --> not letting the error to print in terminal
+    )
+    return proc.stdout
+
+# def next_builtin_pipeline(arg2):
+#     buffer = io.StringIO() # now buffer is like a small container(object) that can hold text.
+#     old_stdout = sys.stdout # saving the current sys.stdout so that we can restore it later
+#     sys.stdout = buffer # redirecting sys.stdout to buffer
+#     try:
+#         COMMANDS[arg2[0]](arg2[1:]) # running the left command which is builtin
+#     finally:
+#         sys.stdout = old_stdout # restoring the original sys.stdout
+#         # print("buffer = ", repr(buffer.getvalue()))
+
+#     output = buffer.getvalue().encode()
+#     return output
+
+# def next_external_pipeline(prev_out, arg1, arg2):
+
+#     path = shutil.which(arg2[0])
+
+#     proc = subprocess.Popen([path, *arg2[1:]], stdin=subprocess.PIPE)
+#     proc.communicate(input=prev_out) # communicate() sends data to stdin and reads data
+#     return proc.stdout
+
+def split_pipeline(args):
+    i=0
+    arguments = [[]]
+    for it in args:
+        if it=='|':
+            i+=1
+            arguments.append([])
+        else:
+            arguments[i].append(it)
+    # print(arguments)
+    return arguments
+
 def pipeline(args):
     # print(args)
-    pipe_index = args.index('|')
-    arg1 = args[0:pipe_index]
-    arg2 = args[pipe_index+1:]
-    path1 = shutil.which(arg1[0])
-    path2 = shutil.which(arg2[0])
-
-    left_cmd_builtin = arg1[0] in COMMANDS
-    right_cmd_builtin = arg2[0] in COMMANDS
-
-    # external | builtin
-    if right_cmd_builtin: # if right one is builtin then ignore the left one and just run right one
-        if path1 is None:
-            print(f"{arg2[0]}: not found")
-            return
-        try:
-            devnull = open(os.devnull, "w") #/dev/null on unix systems --> Anything you write to this file is immediately discarded.
-            old_stdout = sys.stdout
-            sys.stdout = devnull #redirecting stdout to devnull
-        finally:
-            sys.stdout = old_stdout
-            devnull.close()
-        subprocess.run(arg1, stdout=subprocess.DEVNULL, stderr = subprocess.DEVNULL, executable=path1)
-        COMMANDS[arg2[0]](arg2[1:])
+    arguments = split_pipeline(args)
+    i=1
+    prev_out = None
+    if arguments[0][0] in COMMANDS:
+        prev_out = run_builtin(arguments[0])
+    elif shutil.which(arguments[0][0]) is not None:
+        prev_out = run_external(arguments[0])
+    else:
+        print(f"{arguments[0][0]}: not found")
         return
 
-    # builtin | external
-    if left_cmd_builtin and not right_cmd_builtin:
-        buffer = io.StringIO() # now buffer is like a small container(object) that can hold text.
-        old_stdout = sys.stdout # saving the current sys.stdout so that we can restore it later
-        sys.stdout = buffer # redirecting sys.stdout to buffer
-        try:
-            COMMANDS[arg1[0]](arg1[1:]) # running the left command which is builtin
-        finally:
-            sys.stdout = old_stdout # restoring the original sys.stdout
-            # print("buffer = ", repr(buffer.getvalue()))
+    while i < len(arguments):
+        previous = arguments[i-1]
+        current = arguments[i]
+        # prev_builtin = previous in COMMANDS
+        curr_builtin = current[0] in COMMANDS
+        # prev_path = shutil.which(previous[0])
+        curr_path = shutil.which(current[0])
+        if curr_builtin:
+            prev_out = run_builtin(current)
+        elif not curr_builtin and curr_path:
+            prev_out = run_external(current, prev_out)
+        else:
+            prev_out = None
+        i+=1
 
-        output = buffer.getvalue().encode()
-
-        proc = subprocess.Popen([path2, *arg2[1:]], stdin=subprocess.PIPE)
-        proc.communicate(input=output) # communicate() sends data to stdin and reads data
+    if prev_out is not None:
+        sys.stdout.buffer.write(prev_out) # write raw bytes, like a real shell
         return
+    else:
+        print("any one of the commands in pipeline not found")
 
-    # external | external
-    if not left_cmd_builtin and not right_cmd_builtin:
-        if path1 is None:
-            print(f"{arg1[0]}: not found")
-            return
-        if path2 is None:
-            print(f"{arg2[0]}: not found")
-            return
-        # Create a pipe
-        r, w = os.pipe()
-        # print("p3")
-        # First process writes into w
-        p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
-        # print("p1")
-        # Second process reads from r
-        p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
-        # print("p2")
+    # arg1 = args[0:pipe_index]
+    # arg2 = args[pipe_index+1:]
+    # path1 = shutil.which(arg1[0])
+    # path2 = shutil.which(arg2[0])
 
-        os.close(r) # Close unused ends of the pipe in the parent process
-        os.close(w)
+    # left_cmd_builtin = arg1[0] in COMMANDS
+    # right_cmd_builtin = arg2[0] in COMMANDS
 
-        p1.wait() #wait for process to complete
-        p2.wait()
+    # # external | builtin
+    # if right_cmd_builtin: # if right one is builtin then ignore the left one and just run right one
+    #     if path1 is None:
+    #         print(f"{arg2[0]}: not found")
+    #         return
+    #     try:
+    #         devnull = open(os.devnull, "w") #/dev/null on unix systems --> Anything you write to this file is immediately discarded.
+    #         old_stdout = sys.stdout
+    #         sys.stdout = devnull #redirecting stdout to devnull
+    #     finally:
+    #         sys.stdout = old_stdout
+    #         devnull.close()
+    #     subprocess.run(arg1, stdout=subprocess.DEVNULL, stderr = subprocess.DEVNULL, executable=path1)
+    #     COMMANDS[arg2[0]](arg2[1:])
+    #     return
+
+    # # builtin | external
+    # if left_cmd_builtin and not right_cmd_builtin:
+        # buffer = io.StringIO() # now buffer is like a small container(object) that can hold text.
+        # old_stdout = sys.stdout # saving the current sys.stdout so that we can restore it later
+        # sys.stdout = buffer # redirecting sys.stdout to buffer
+        # try:
+        #     COMMANDS[arg1[0]](arg1[1:]) # running the left command which is builtin
+        # finally:
+        #     sys.stdout = old_stdout # restoring the original sys.stdout
+        #     # print("buffer = ", repr(buffer.getvalue()))
+
+        # output = buffer.getvalue().encode()
+
+    #     proc = subprocess.Popen([path2, *arg2[1:]], stdin=subprocess.PIPE)
+    #     proc.communicate(input=output) # communicate() sends data to stdin and reads data
+    #     return
+
+    # # external | external
+    # if not left_cmd_builtin and not right_cmd_builtin:
+    #     if path1 is None:
+    #         print(f"{arg1[0]}: not found")
+    #         return
+    #     if path2 is None:
+    #         print(f"{arg2[0]}: not found")
+    #         return
+    #     # Create a pipe
+        # r, w = os.pipe()
+        # # print("p3")
+        # # First process writes into w
+        # p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
+        # # print("p1")
+        # # Second process reads from r
+        # p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
+        # # print("p2")
+
+        # os.close(r) # Close unused ends of the pipe in the parent process
+        # os.close(w)
+
+        # p1.wait() #wait for process to complete
+        # p2.wait()
+
+
 
     # if arg1[0] in COMMANDS:
     #     try:

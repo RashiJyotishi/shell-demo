@@ -150,24 +150,33 @@ def pipeline(args):
                 return
             if i == 0:
                 p = subprocess.Popen([path, *cmd[1:]], stdout=subprocess.PIPE)
-            else:
+                # print("process 1")
+            elif i < len(arguments) - 1:
                 p = subprocess.Popen([path, *cmd[1:]],
                                      stdin =prev_proc.stdout,
                                      stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE)
+                print("process 2")
+            else:
+                p = subprocess.Popen([path, *cmd[1:]],
+                                     stdin=prev_proc.stdout)
+                # prev_proc.stdout.close()
+                # print("last process")
             # coz we have used the stdout of previous process .. we will close it
             if prev_proc:
                 prev_proc.stdout.close()
+                # print("output closed")
+
+            processes.append(p)
             prev_proc = p
 
-        processes.append(p)
-        prev_proc = p
-
         # processes[-1].communicat() gives firstly the stdout and then the stderr so
-        out, err = processes[-1].communicate()
-        sys.stdout.buffer.write(out)
+        # out, err = processes[-1].communicate()
+        # sys.stdout.buffer.write(out)
+        # sys.stderr.buffer.write(err)
 
-        for p in processes[:-1]: #wait for earlier procs in case they are not complete
+        for p in processes: #wait for earlier procs in case they are not complete
+            # print("process completed")
             p.wait()
 
 

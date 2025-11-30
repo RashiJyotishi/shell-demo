@@ -150,15 +150,14 @@ def pipeline(args):
                 return
             if i == 0:
                 p = subprocess.Popen([path, *cmd[1:]], stdout=subprocess.PIPE)
-                prev_proc = p
             else:
                 p = subprocess.Popen([path, *cmd[1:]],
                                      stdin =prev_proc.stdout,
                                      stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE)
-                # coz we have used the stdout of previous process .. we will close it
-                prev_proc.stdout.close()
-                prev_proc = p
+            # coz we have used the stdout of previous process .. we will close it
+            prev_proc.stdout.close()
+            prev_proc = p
 
         processes.append(p)
         prev_proc = p

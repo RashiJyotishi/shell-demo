@@ -384,12 +384,16 @@ def change_dir(input_str):
         else:
             print(f"cd: {input_str}: No such file or directory")
 
+def history():
+    pass
+
 COMMANDS = {
     "echo": echo,
     "exit": exit_shell,
     "type": type_command,
     "pwd": pwd,
     "cd": change_dir,
+    "history": history,
 }
 
 def all_command_names():

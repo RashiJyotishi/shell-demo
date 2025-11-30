@@ -156,7 +156,7 @@ def pipeline(args):
                                      stdin =prev_proc.stdout,
                                      stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE)
-                print("process 2")
+                # print("process 2")
             else:
                 p = subprocess.Popen([path, *cmd[1:]],
                                      stdin=prev_proc.stdout)

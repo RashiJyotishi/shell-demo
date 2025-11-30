@@ -156,7 +156,8 @@ def pipeline(args):
                                      stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE)
             # coz we have used the stdout of previous process .. we will close it
-            prev_proc.stdout.close()
+            if prev_proc:
+                prev_proc.stdout.close()
             prev_proc = p
 
         processes.append(p)

@@ -109,10 +109,10 @@ def pipeline(args):
             sys.stdout = old_stdout # restoring the original sys.stdout
             # print("buffer = ", repr(buffer.getvalue()))
 
-        output = buffer.getvalue()
+        output = buffer.getvalue().rstrip("\n").encode()
 
         proc = subprocess.Popen([path2, *arg2[1:]], stdin=subprocess.PIPE)
-        proc.communicate(input=output.encode()) # communicate() sends data to stdin and reads data
+        proc.communicate(input=output) # communicate() sends data to stdin and reads data
         return
 
     # external | external

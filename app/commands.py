@@ -21,6 +21,10 @@ def redirect_output(cmd_name, arg, filename):
         subprocess.run([path, *arg], stdout=f)
         #stdout=f ---> redirecting output to file
 
+# stdout=subprocess.PIPE → capture the program’s output
+# stderr=subprocess.PIPE → capture the program’s error messages
+# stdin=subprocess.PIPE → pass data into the program manually
+
 def redirect_err(cmd_name, arg, filename):
     path = find_exe(cmd_name)
     # print("redirect err")
@@ -65,6 +69,35 @@ def cat(arg):
 
 def exit_shell():
     exit()
+
+def pipeline(args):
+    # print(args)
+    pipe_index = args.index('|')
+    arg1 = args[0:pipe_index]
+    arg2 = args[pipe_index+1:]
+    path1 =find_exe(arg1[0])
+    path2 =find_exe(arg2[0])
+    if path1 is None:
+        print(f"{arg1[0]}: not found")
+        return
+    if path2 is None:
+        print(f"{arg2[0]}: not found")
+        return
+    # Create a pipe
+    r, w = os.pipe()
+    print("p3")
+    # First process writes into w
+    p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
+    print("p1")
+    # Second process reads from r
+    p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
+    print("p2")
+
+    os.close(r) # Close unused ends of the pipe in the parent process
+    os.close(w)
+
+    p1.wait() #wait for process to complete
+    p2.wait()
 
 def type_command(arg):
     for i in range(len(arg)):

@@ -25,6 +25,8 @@ def main():
             commands.redirect_err(cmd_name,arg[1:-2],arg[-1])
         elif len(arg)>3 and (arg[-2] == '2>>' ):
             commands.append_err(cmd_name,arg[1:-2],arg[-1])
+        elif'|' in arg:
+            commands.pipeline(arg)
         elif cmd_name == "echo":
             commands.echo(input_str)
         elif cmd_name =="type":

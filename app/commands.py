@@ -85,13 +85,13 @@ def pipeline(args):
         return
     # Create a pipe
     r, w = os.pipe()
-    print("p3")
+    # print("p3")
     # First process writes into w
     p1 = subprocess.Popen([path1, *arg1[1:]], stdout=w) #Popen = process open
-    print("p1")
+    # print("p1")
     # Second process reads from r
     p2 = subprocess.Popen([path2, *arg2[1:]], stdin=r)
-    print("p2")
+    # print("p2")
 
     os.close(r) # Close unused ends of the pipe in the parent process
     os.close(w)

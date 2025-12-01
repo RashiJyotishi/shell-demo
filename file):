@@ -1,0 +1,4 @@
+echo hello
+echo world
+first append
+history -a def history_append(history_list, file):

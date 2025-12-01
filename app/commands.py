@@ -3,6 +3,7 @@ import sys, os, shutil, subprocess, readline
 
 _last_prefix = None
 _last_matches = None
+lst_written_idx = 0
 
 def echo(arg):
     ans= ""
@@ -422,9 +423,11 @@ def history_write(history_list, file):
     return
 
 def history_append(history_list, file):
+    global lst_written_idx
     with open(file,'a') as f:
-        for line in history_list:
+        for line in history_list[lst_written_idx:]:
             f.write(line+'\n')
+    lst_written_idx = len(history_list)
     return
 
 COMMANDS = {

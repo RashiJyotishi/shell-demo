@@ -12,6 +12,14 @@ readline.parse_and_bind('"\\e[B": history-search-forward')
 def main():
     # TODO: Uncomment the code below to pass the first stage
     history_list = []
+    # Load history from HISTFILE on startup (if set)
+    histfile = os.environ.get('HISTFILE')
+    if histfile is not None and os.path.exists(histfile):
+        with open(histfile,'r') as f:
+            for line in f:
+                history_list.append(line.strip())
+
+
     while True:
         # print(os.environ['HISTFILE'])
         # sys.stdout.write("$ ")

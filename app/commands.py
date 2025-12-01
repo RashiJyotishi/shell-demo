@@ -71,6 +71,11 @@ def cat(arg):
     # print(final_arg)
 
 def exit_shell():
+    history_append(history_list=None, file=None)
+    # file = os.environ.get("HISTFILE")
+    # with open(file,'r') as f:
+    #     for line in f:
+    #         print(line)
     exit()
 
 def run_builtin(cmd):
@@ -411,21 +416,27 @@ def history_limit(history_list,n):
 #     return None
 
 def history_read(history_list, file):
+    global lst_written_idx
     if file is None:
         file = os.environ.get("HISTFILE")
 
     with open(file,'r') as f:
         for line in f:
             history_list.append(line.rstrip('\n'))
+
+    lst_written_idx = len(history_list)
     return
 
 def history_write(history_list, file):
+    global lst_written_idx
     if file is None:
         file = os.environ.get("HISTFILE")
 
     with open(file,'w') as f:
         for line in history_list:
             f.write(line+'\n')
+
+    lst_written_idx = len(history_list)
     return
 
 def history_append(history_list, file):

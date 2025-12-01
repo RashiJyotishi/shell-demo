@@ -6,8 +6,8 @@ readline.set_completer(commands.complete)
 readline.parse_and_bind("tab: complete")
 readline.parse_and_bind("set bell-style audible")
 readline.set_history_length(1000)
-readline.parse_and_bind('"\e[A": history-search-backward')
-readline.parse_and_bind('"\e[B": history-search-forward')
+readline.parse_and_bind('"\\e[A": history-search-backward')
+readline.parse_and_bind('"\\e[B": history-search-forward')
 
 def main():
     # TODO: Uncomment the code below to pass the first stage

@@ -410,13 +410,15 @@ def history_limit(history_list,n):
 #     return None
 
 def history_read(history_list, file):
-    # path = shutil.which(file)
-    # if path is None:
-    #     print(f"{file}: not found")
-    #     return
     with open(file,'r') as f:
         for line in f:
             history_list.append(line.rstrip('\n'))
+    return
+
+def history_write(history_list, file):
+    with open(file,'w') as f:
+        for line in history_list:
+            f.write(line+'\n')
     return
 
 COMMANDS = {

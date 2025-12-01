@@ -39,9 +39,9 @@ def main():
             if command == "history":
                 commands.history(history_list)
             elif arg[1] == "-r":
-                # print(arg[2])
                 commands.history_read(history_list, file=str(arg[-1]))
-                # print(*history_list,sep="\n")
+            elif arg[1] == "-w":
+                commands.history_write(history_list, file=str(arg[-1]))
             elif len(arg)==2:
                 commands.history_limit(history_list,int(arg[1]))
 

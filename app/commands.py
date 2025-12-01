@@ -70,8 +70,8 @@ def cat(arg):
         # final_arg = final_arg.rstrip('\n')
     # print(final_arg)
 
-def exit_shell():
-    history_append(history_list=None, file=None)
+def exit_shell(history_list):
+    history_write(history_list, file=None)
     # file = os.environ.get("HISTFILE")
     # with open(file,'r') as f:
     #     for line in f:

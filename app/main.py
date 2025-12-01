@@ -30,7 +30,8 @@ def main():
         cmd_name = arg[0]
         input_str = arg[1:]
         if cmd_name == "exit":
-            commands.exit_shell()
+            # commands.history_write(history_list, file=None)
+            commands.exit_shell(history_list)
         elif len(arg)>3 and (arg[-2] == '>' or arg[-2]=='1>'):
             commands.redirect_output(cmd_name,arg[1:-2],arg[-1])
         elif len(arg)>3 and (arg[-2] == '>>' or arg[-2]=='1>>'):

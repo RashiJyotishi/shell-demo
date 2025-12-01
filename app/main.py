@@ -32,7 +32,7 @@ def main():
         elif cmd_name == "echo":
             commands.echo(input_str)
         elif cmd_name == "history":
-            commands.history(history_list)
+            commands.history(history_list,int(arg[1]))
         elif cmd_name =="type":
             commands.type_command(input_str)
         elif cmd_name =="pwd":

@@ -71,7 +71,7 @@ def cat(arg):
     # print(final_arg)
 
 def exit_shell(history_list):
-    history_write(history_list, file=None)
+    history_append(history_list, file=None)
     sys.exit(0)
 
 def run_builtin(cmd):
@@ -440,13 +440,14 @@ def history_write(history_list, file):
     return
 
 def history_append(history_list, file):
+    global lst_written_idx
     if file is None:
         file = os.environ.get("HISTFILE")
         if file is None:
+            lst_written_idx = len(history_list)
             return
 
-    global lst_written_idx
-    with open(file,'a') as f:
+    with open(os.path.expanduser(file),'a') as f:
         for line in history_list[lst_written_idx:]:
             f.write(line+'\n')
     lst_written_idx = len(history_list)

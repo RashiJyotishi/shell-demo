@@ -421,6 +421,12 @@ def history_write(history_list, file):
             f.write(line+'\n')
     return
 
+def history_append(history_list, file):
+    with open(file,'a') as f:
+        for line in history_list:
+            f.write(line+'\n')
+    return
+
 COMMANDS = {
     "echo": echo,
     "exit": exit_shell,

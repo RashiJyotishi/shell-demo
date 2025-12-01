@@ -409,6 +409,16 @@ def history_limit(history_list,n):
 #             return cmd
 #     return None
 
+def history_read(history_list, file):
+    # path = shutil.which(file)
+    # if path is None:
+    #     print(f"{file}: not found")
+    #     return
+    with open(file,'r') as f:
+        for line in f:
+            history_list.append(line.rstrip('\n'))
+    return
+
 COMMANDS = {
     "echo": echo,
     "exit": exit_shell,

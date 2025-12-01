@@ -34,10 +34,17 @@ def main():
             commands.pipeline(arg)
         elif cmd_name == "echo":
             commands.echo(input_str)
-        elif command == "history":
-            commands.history(history_list)
-        elif cmd_name == "history" and len(arg)==2:
-            commands.history_limit(history_list,int(arg[1]))
+
+        elif cmd_name == "history":
+            if command == "history":
+                commands.history(history_list)
+            elif arg[1] == "-r":
+                # print(arg[2])
+                commands.history_read(history_list, file=str(arg[-1]))
+                # print(*history_list,sep="\n")
+            elif len(arg)==2:
+                commands.history_limit(history_list,int(arg[1]))
+
         elif cmd_name =="type":
             commands.type_command(input_str)
         elif cmd_name =="pwd":

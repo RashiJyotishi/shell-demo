@@ -1,7 +1,6 @@
 import io
 import sys, os, shutil, subprocess, readline
 
-
 _last_prefix = None
 _last_matches = None
 
@@ -397,6 +396,18 @@ def history_limit(history_list,n):
     for i in range(i, len(history_list)):
         print("    "+str(i+1)+"  "+history_list[i])
     return
+
+# def history_search_backward(prefix, history_list):
+#     for cmd in reversed(history_list):
+#         if cmd.startswith(prefix):
+#             return cmd
+#     return None
+
+# def history_search_forward(prefix, history_list):
+#     for cmd in history_list:
+#         if cmd.startswith(prefix):
+#             return cmd
+#     return None
 
 COMMANDS = {
     "echo": echo,

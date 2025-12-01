@@ -1,4 +1,4 @@
-import sys, shlex, readline
+import os, sys, shlex, readline
 # from commands import COMMANDS
 from . import commands
 
@@ -13,6 +13,7 @@ def main():
     # TODO: Uncomment the code below to pass the first stage
     history_list = []
     while True:
+        # print(os.environ['HISTFILE'])
         # sys.stdout.write("$ ")
         command = input("$ ")
         arg = shlex.split(command)
@@ -39,11 +40,22 @@ def main():
             if command == "history":
                 commands.history(history_list)
             elif arg[1] == "-r":
-                commands.history_read(history_list, file=str(arg[-1]))
+                if len(arg)==2:
+                    commands.history_read(history_list, file=None)
+                else:
+                    commands.history_read(history_list, file=str(arg[-1]))
             elif arg[1] == "-w":
-                commands.history_write(history_list, file=str(arg[-1]))
+                if len(arg)==2:
+                    commands.history_write(history_list, file=None)
+                else:
+                    commands.history_write(history_list, file=str(arg[-1]))
             elif arg[1] == "-a":
-                commands.history_append(history_list, file=str(arg[-1]))
+                if len(arg)==2:
+                    commands.history_append(history_list, file=None)
+                else:
+                    commands.history_append(history_list, file=str(arg[-1]))
+
+
             elif len(arg)==2:
                 commands.history_limit(history_list,int(arg[1]))
 

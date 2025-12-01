@@ -411,18 +411,29 @@ def history_limit(history_list,n):
 #     return None
 
 def history_read(history_list, file):
+    if file is None:
+        file = os.environ.get("HISTFILE")
+
     with open(file,'r') as f:
         for line in f:
             history_list.append(line.rstrip('\n'))
     return
 
 def history_write(history_list, file):
+    if file is None:
+        file = os.environ.get("HISTFILE")
+
     with open(file,'w') as f:
         for line in history_list:
             f.write(line+'\n')
     return
 
 def history_append(history_list, file):
+    if file is None:
+        file = os.environ.get("HISTFILE")
+        if file is None:
+            return
+
     global lst_written_idx
     with open(file,'a') as f:
         for line in history_list[lst_written_idx:]:

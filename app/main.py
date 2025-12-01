@@ -8,11 +8,13 @@ readline.parse_and_bind("set bell-style audible")
 
 def main():
     # TODO: Uncomment the code below to pass the first stage
+    history_list = []
     while True:
         sys.stdout.write("$ ")
         command = input()
         arg = shlex.split(command)
         # print(arg)
+        history_list.append(command)
         cmd_name = arg[0]
         input_str = arg[1:]
         if cmd_name == "exit":
@@ -29,6 +31,8 @@ def main():
             commands.pipeline(arg)
         elif cmd_name == "echo":
             commands.echo(input_str)
+        elif cmd_name == "history":
+            commands.history(history_list)
         elif cmd_name =="type":
             commands.type_command(input_str)
         elif cmd_name =="pwd":

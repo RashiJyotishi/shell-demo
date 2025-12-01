@@ -1,6 +1,7 @@
 import io
 import sys, os, shutil, subprocess, readline
 
+
 _last_prefix = None
 _last_matches = None
 
@@ -384,8 +385,12 @@ def change_dir(input_str):
         else:
             print(f"cd: {input_str}: No such file or directory")
 
-def history():
-    pass
+def history(history_list):
+    i=0
+    for i, hist in enumerate(history_list):
+        print("    "+str(i+1)+" "+hist)
+        i+=1
+    return
 
 COMMANDS = {
     "echo": echo,

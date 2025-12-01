@@ -31,8 +31,10 @@ def main():
             commands.pipeline(arg)
         elif cmd_name == "echo":
             commands.echo(input_str)
-        elif cmd_name == "history":
-            commands.history(history_list,int(arg[1]))
+        elif command == "history":
+            commands.history(history_list)
+        elif cmd_name == "history" and len(arg)==2:
+            commands.history_limit(history_list,int(arg[1]))
         elif cmd_name =="type":
             commands.type_command(input_str)
         elif cmd_name =="pwd":

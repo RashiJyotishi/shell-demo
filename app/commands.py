@@ -385,7 +385,14 @@ def change_dir(input_str):
         else:
             print(f"cd: {input_str}: No such file or directory")
 
-def history(history_list,n):
+def history(history_list):
+    i=0
+    for i, hist in enumerate(history_list):
+        print("    "+str(i+1)+" "+hist)
+        i+=1
+    return
+
+def history_limit(history_list,n):
     i=len(history_list)-n
     for i in range(i, len(history_list)):
         print("    "+str(i+1)+"  "+history_list[i])

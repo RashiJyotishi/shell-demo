@@ -1,5 +1,4 @@
 import os, sys, shlex, readline
-# from commands import COMMANDS
 from . import commands
 
 readline.set_completer(commands.complete)

@@ -72,11 +72,7 @@ def cat(arg):
 
 def exit_shell(history_list):
     history_write(history_list, file=None)
-    # file = os.environ.get("HISTFILE")
-    # with open(file,'r') as f:
-    #     for line in f:
-    #         print(line)
-    exit()
+    sys.exit(0)
 
 def run_builtin(cmd):
     #cmd is list like ['echo', 'hello', 'world'] -> returns bytes.
@@ -432,7 +428,11 @@ def history_write(history_list, file):
     if file is None:
         file = os.environ.get("HISTFILE")
 
-    with open(file,'w') as f:
+    if not file:
+        lst_written_idx = len(history_list)
+        return
+
+    with open(os.path.expanduser(file),'w') as f:
         for line in history_list:
             f.write(line+'\n')
 

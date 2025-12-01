@@ -400,7 +400,7 @@ def history_limit(history_list,n):
 # def history_search_backward(prefix, history_list):
 #     for cmd in reversed(history_list):
 #         if cmd.startswith(prefix):
-#             return cmd
+#             return "$ " + cmd
 #     return None
 
 # def history_search_forward(prefix, history_list):

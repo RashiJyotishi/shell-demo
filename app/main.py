@@ -13,8 +13,8 @@ def main():
     # TODO: Uncomment the code below to pass the first stage
     history_list = []
     while True:
-        sys.stdout.write("$ ")
-        command = input()
+        # sys.stdout.write("$ ")
+        command = input("$ ")
         arg = shlex.split(command)
         # print(arg)
         history_list.append(command)

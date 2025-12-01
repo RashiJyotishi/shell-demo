@@ -441,9 +441,10 @@ def history_write(history_list, file):
 
 def history_append(history_list, file):
     global lst_written_idx
-    if file is None:
+    if not file:
         file = os.environ.get("HISTFILE")
-        if file is None:
+
+    if not file:
             lst_written_idx = len(history_list)
             return
 
